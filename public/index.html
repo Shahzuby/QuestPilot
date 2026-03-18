@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Master — Zealy & Galxe Auto-Pilot</title>
+    <meta name="description" content="Automated quest completion tool for Zealy and Galxe platforms">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>Quest Master</h1>
+            </div>
+            <span class="tagline">Zealy & Galxe Auto-Pilot</span>
+        </div>
+        <div class="header-right">
+            <div class="connection-status" id="connection-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section id="stats-bar">
+        <div class="stat-card">
+            <div class="stat-icon">👤</div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-profiles">0</span>
+                <span class="stat-label">Profiles</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-completed">0</span>
+                <span class="stat-label">Tasks Done</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-runtime">00:00</span>
+                <span class="stat-label">Runtime</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🔄</div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-status">Idle</span>
+                <span class="stat-label">Status</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Control Panel -->
+        <section id="control-panel">
+            <h2 class="section-title">🚀 Control Center</h2>
+            
+            <!-- Target URL Input -->
+            <div class="control-group">
+                <label for="target-url">Target Quest URL <span class="hint">(paste Zealy or Galxe URL)</span></label>
+                <div class="input-wrapper">
+                    <input type="text" id="target-url" placeholder="https://zealy.io/cw/community/questboard or https://app.galxe.com/quest/..." />
+                    <button id="btn-clear-url" class="btn-icon" title="Clear">✕</button>
+                </div>
+                <p class="input-help">Paste a specific quest/campaign URL to complete it across all profiles. Leave empty to auto-detect.</p>
+            </div>
+
+            <!-- Platform Selection -->
+            <div class="control-group">
+                <label>Platform</label>
+                <div class="platform-selector">
+                    <button class="platform-btn active" data-platform="both" id="platform-both">
+                        <span class="platform-icon">🌐</span> Both
+                    </button>
+                    <button class="platform-btn" data-platform="zealy" id="platform-zealy">
+                        <span class="platform-icon">⭐</span> Zealy
+                    </button>
+                    <button class="platform-btn" data-platform="galxe" id="platform-galxe">
+                        <span class="platform-icon">🔮</span> Galxe
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="btn-start" class="btn btn-primary btn-large">
+                    <span class="btn-icon-text">🚀</span> Start All Profiles
+                </button>
+                <button id="btn-stop" class="btn btn-danger btn-large" disabled>
+                    <span class="btn-icon-text">⏹️</span> Stop
+                </button>
+                <button id="btn-refresh" class="btn btn-secondary">
+                    <span class="btn-icon-text">🔄</span> Refresh Profiles
+                </button>
+            </div>
+        </section>
+
+        <!-- Two Column Layout -->
+        <div class="two-columns">
+            <!-- Profiles Panel -->
+            <section id="profiles-panel">
+                <div class="profiles-header">
+                    <h2 class="section-title">👤 Chrome Profiles</h2>
+                    <span class="selected-count" id="selected-count">0 / 0 selected</span>
+                </div>
+                <div class="profiles-actions-bar">
+                    <button id="btn-select-all" class="btn btn-ghost btn-small">✅ Select All</button>
+                    <button id="btn-deselect-all" class="btn btn-ghost btn-small">❌ Deselect All</button>
+                    <input type="text" id="profile-search" class="profile-search" placeholder="🔍 Search profiles..." />
+                </div>
+                <div id="profiles-list" class="profiles-grid">
+                    <div class="loading-placeholder">
+                        <div class="spinner"></div>
+                        <p>Detecting profiles...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Log -->
+            <section id="log-panel">
+                <div class="log-header">
+                    <h2 class="section-title">📋 Live Log</h2>
+                    <button id="btn-clear-log" class="btn btn-ghost btn-small">Clear</button>
+                </div>
+                <div id="log-container">
+                    <div class="log-entry log-info">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-profile">system</span>
+                        <span class="log-message">Waiting to start...</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <p>Quest Master v1.0 — Local execution only. No data sent to external servers.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
