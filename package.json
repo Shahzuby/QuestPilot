@@ -1,7 +1,7 @@
 {
-  "name": "quest-master",
+  "name": "questpilot",
   "version": "1.0.0",
-  "description": "Zealy & Galxe Quest Auto-Pilot — Full browser automation with Chrome profiles",
+  "description": "QuestPilot — Zealy & Galxe Quest Auto-Pilot with Chrome profile automation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -243,7 +243,7 @@ async function runAutomation(platform, targetUrl, profileIds) {
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
     console.log('');
-    console.log('  ⚡ Quest Master — Zealy & Galxe Auto-Pilot');
+    console.log('  ⚡ QuestPilot — Zealy & Galxe Auto-Pilot');
     console.log(`  🌐 Dashboard: http://localhost:${PORT}`);
     console.log('  📁 Logs: ./logs/');
     console.log('');

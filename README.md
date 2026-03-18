@@ -1,4 +1,4 @@
-# ⚡ Quest Master — Zealy & Galxe Auto-Pilot
+# ⚡ QuestPilot — Zealy & Galxe Auto-Pilot
 
 > **Open Source** browser automation tool that auto-completes quests on [Zealy.io](https://zealy.io) and [Galxe](https://app.galxe.com) across multiple Chrome profiles. Zero manual work — fully A2Z automated.
 
@@ -9,7 +9,9 @@
 
 ## 🔥 What Does It Do?
 
-Quest Master connects to your **real Chrome browser profiles** and automatically completes quests/tasks on Zealy and Galxe platforms. It uses stealth browser automation — no API keys needed, just your logged-in Chrome profiles.
+QuestPilot connects to your **real Chrome browser profiles** and automatically completes quests/tasks on Zealy and Galxe platforms. It uses stealth browser automation — no API keys needed, just your logged-in Chrome profiles.
+
+
 
 ### ✅ Supported Task Types
 
@@ -67,8 +69,8 @@ Both commands should show version numbers.
 ### Step 2: Clone This Repository
 
 ```bash
-git clone https://github.com/Shahzuby/quest-master.git
-cd quest-master
+git clone https://github.com/Shahzuby/QuestPilot.git
+cd QuestPilot
 ```
 
 ### Step 3: Install Dependencies
@@ -86,7 +88,7 @@ npm start
 You should see:
 
 ```
-  ⚡ Quest Master — Zealy & Galxe Auto-Pilot
+  ⚡ QuestPilot — Zealy & Galxe Auto-Pilot
   🌐 Dashboard: http://localhost:3000
   📁 Logs: ./logs/
 
@@ -105,6 +107,7 @@ Open your browser and go to: **[http://localhost:3000](http://localhost:3000)**
 ## 📖 How To Use
 
 ### 1. Select Profiles
+
 
 - The dashboard auto-detects all your Chrome profiles
 - **Click on profiles** to select/deselect them
@@ -155,7 +158,7 @@ The tool will:
 
 ## 🔧 How Chrome Profiles Work
 
-Quest Master uses your existing Chrome profiles. Here's how to set them up:
+QuestPilot uses your existing Chrome profiles. Here's how to set them up:
 
 ### Creating Chrome Profiles
 
@@ -168,7 +171,7 @@ Quest Master uses your existing Chrome profiles. Here's how to set them up:
 ### Important Notes
 
 - Each Chrome profile has its own cookies, sessions, and logins
-- Quest Master opens the actual profile — all your logged-in sessions are preserved
+- QuestPilot opens the actual profile — all your logged-in sessions are preserved
 - **Do NOT** open the same Chrome profile manually while the tool is running
 - After the tool finishes, you can use your profiles normally
 
@@ -177,7 +180,7 @@ Quest Master uses your existing Chrome profiles. Here's how to set them up:
 ## 📁 Project Structure
 
 ```
-quest-master/
+QuestPilot/
 ├── server.js                    # Express server + WebSocket + automation engine
 ├── package.json                 # Dependencies
 ├── lib/
